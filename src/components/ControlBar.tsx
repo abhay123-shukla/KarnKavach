@@ -44,7 +44,7 @@ const POLICIES: readonly { id: RedactionMode; label: string }[] = [
 ];
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1 focus-visible:ring-offset-[#07090f]';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-1 focus-visible:ring-offset-[#1c1411]';
 
 function triggerDownload(
   content: string,
@@ -191,7 +191,7 @@ export function ControlBar({
   return (
     <section
       aria-label="Sanitization command ribbon"
-      className="bg-[#07090f]/90 backdrop-blur-md border border-amber-400/35 rounded-xl px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(251,191,36,0.14),0_12px_32px_rgba(0,0,0,0.65)] space-y-2.5"
+      className="bg-[#1c1411]/92 backdrop-blur-md border border-[#d4af37]/40 rounded-xl px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(245,235,214,0.12),0_12px_32px_rgba(0,0,0,0.65)] space-y-2.5"
     >
       {/* Slim Horizontal Command Ribbon */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -199,7 +199,7 @@ export function ControlBar({
         <div
           role="radiogroup"
           aria-label="Select redaction policy"
-          className="inline-flex items-center rounded-lg bg-[#04060b] p-0.5 border border-amber-400/25"
+          className="inline-flex items-center rounded-lg bg-[#140d0b] p-0.5 border border-[#d4af37]/30"
         >
           {POLICIES.map((policy) => {
             const selected = mode === policy.id;
@@ -213,8 +213,8 @@ export function ControlBar({
                 onClick={() => onModeChange(policy.id)}
                 className={`rounded-md px-3 py-1 text-xs font-bold transition-colors ${FOCUS_RING} ${
                   selected
-                    ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-[0_0_14px_rgba(251,191,36,0.3)]'
-                    : 'text-slate-300 hover:text-amber-200'
+                    ? 'bg-gradient-to-r from-[#e5c158] to-[#c59b27] text-[#140d0b] shadow-[0_0_14px_rgba(212,175,55,0.3)]'
+                    : 'text-[#d6c5a9] hover:text-[#f5ebd6]'
                 }`}
               >
                 {policy.label}
@@ -226,7 +226,7 @@ export function ControlBar({
         {/* Center: Compact Sample Switcher */}
         <div
           aria-label="Sample dataset presets"
-          className="flex flex-wrap items-center gap-1 rounded-lg bg-[#04060b] px-1.5 py-0.5 border border-white/10"
+          className="flex flex-wrap items-center gap-1 rounded-lg bg-[#140d0b] px-1.5 py-0.5 border border-[#d4af37]/25"
         >
           {SAMPLE_DATASETS.map((sample) => {
             const isActive = activeSampleId === sample.id;
@@ -239,8 +239,8 @@ export function ControlBar({
                 onClick={() => onSelectSample(sample.id, sample.content)}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${FOCUS_RING} ${
                   isActive
-                    ? 'bg-amber-400/20 text-amber-200 border border-amber-400/60'
-                    : 'text-slate-300 border border-transparent hover:text-amber-200'
+                    ? 'bg-[#241410] text-[#f5ebd6] border border-[#d4af37]/60'
+                    : 'text-[#d6c5a9] border border-transparent hover:text-[#e8cf7d]'
                 }`}
               >
                 {sample.label}
@@ -260,8 +260,8 @@ export function ControlBar({
             onDrop={handleDrop}
             className={`inline-flex items-center rounded-lg border border-dashed transition-colors ${
               isDragging
-                ? 'border-amber-400 bg-amber-400/15'
-                : 'border-amber-400/35 bg-[#04060b] hover:border-amber-400/70'
+                ? 'border-[#d4af37] bg-[#d4af37]/15'
+                : 'border-[#d4af37]/40 bg-[#140d0b] hover:border-[#d4af37]/75'
             }`}
           >
             <input
@@ -276,9 +276,9 @@ export function ControlBar({
               type="button"
               aria-label="Upload .txt or .csv file"
               onClick={() => fileInputRef.current?.click()}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-slate-200 hover:text-amber-200 rounded-lg ${FOCUS_RING}`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-[#f5ebd6] hover:text-[#e8cf7d] rounded-lg ${FOCUS_RING}`}
             >
-              <Upload className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+              <Upload className="h-3.5 w-3.5 text-[#d4af37]" aria-hidden="true" />
               <span>
                 {sourceFileName ? sourceFileName : 'Upload .txt/.csv'}
               </span>
@@ -290,7 +290,7 @@ export function ControlBar({
             aria-label="Clear input text"
             onClick={onClear}
             disabled={!hasText}
-            className={`inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#04060b] px-2.5 py-1 text-xs font-semibold text-slate-300 hover:border-rose-400/60 hover:text-rose-300 disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
+            className={`inline-flex items-center gap-1 rounded-lg border border-[#d4af37]/25 bg-[#140d0b] px-2.5 py-1 text-xs font-semibold text-[#d6c5a9] hover:border-[#c2545d] hover:text-[#fde8ea] disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Clear</span>
@@ -301,7 +301,7 @@ export function ControlBar({
             aria-label="Copy sanitized output"
             onClick={handleCopyOutput}
             disabled={!hasText}
-            className={`inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-2.5 py-1 text-xs font-bold text-slate-950 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
+            className={`inline-flex items-center gap-1 rounded-lg bg-[#2e8b57] px-2.5 py-1 text-xs font-bold text-[#f5ebd6] hover:bg-[#379e65] disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
           >
             {copied ? (
               <>
@@ -321,9 +321,9 @@ export function ControlBar({
             aria-label="Download sanitized file"
             onClick={handleDownloadSanitized}
             disabled={!hasText}
-            className={`inline-flex items-center gap-1 rounded-lg border border-amber-400/35 bg-[#04060b] px-2.5 py-1 text-xs font-semibold text-amber-100 hover:border-amber-400 hover:text-amber-200 disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
+            className={`inline-flex items-center gap-1 rounded-lg border border-[#d4af37]/40 bg-[#140d0b] px-2.5 py-1 text-xs font-semibold text-[#f5ebd6] hover:border-[#d4af37] hover:text-[#e8cf7d] disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
           >
-            <Download className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 text-[#d4af37]" aria-hidden="true" />
             <span>
               Download{' '}
               {sourceFileName?.toLowerCase().endsWith('.csv') ? '.csv' : '.txt'}
@@ -335,22 +335,22 @@ export function ControlBar({
             aria-label="Download audit report JSON"
             onClick={handleDownloadAuditReport}
             disabled={!hasText}
-            className={`inline-flex items-center gap-1 rounded-lg border border-emerald-400/35 bg-[#04060b] px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:border-emerald-400 hover:text-emerald-200 disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
+            className={`inline-flex items-center gap-1 rounded-lg border border-[#3b9e6e]/45 bg-[#140d0b] px-2.5 py-1 text-xs font-semibold text-[#dff7ea] hover:border-[#49b675] disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
           >
-            <FileJson className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+            <FileJson className="h-3.5 w-3.5 text-[#49b675]" aria-hidden="true" />
             <span>Audit JSON</span>
           </button>
         </div>
       </div>
 
       {uploadError && (
-        <p role="alert" className="text-xs font-medium text-rose-300">
+        <p role="alert" className="text-xs font-medium text-[#fde8ea]">
           {uploadError}
         </p>
       )}
 
       {/* Thin Entity Filter Status Strip */}
-      <div className="pt-2 border-t border-amber-400/15 flex flex-wrap items-center justify-between gap-2">
+      <div className="pt-2 border-t border-[#d4af37]/20 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {ALL_PII_TYPES.map((type) => {
             const meta = PII_TYPE_META[type];
@@ -359,10 +359,10 @@ export function ControlBar({
             return (
               <label
                 key={type}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold cursor-pointer select-none transition-colors focus-within:ring-2 focus-within:ring-amber-400 ${
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold cursor-pointer select-none transition-colors focus-within:ring-2 focus-within:ring-[#d4af37] ${
                   checked
-                    ? 'bg-emerald-500/15 text-emerald-200 border-emerald-400/45'
-                    : 'bg-[#04060b] text-slate-400 border-white/10 hover:text-slate-200'
+                    ? 'bg-[#241410] text-[#f5ebd6] border-[#d4af37]/50'
+                    : 'bg-[#140d0b] text-[#9f8f76] border-white/10 hover:text-[#f5ebd6]'
                 }`}
               >
                 <input
@@ -377,8 +377,8 @@ export function ControlBar({
                   aria-live="polite"
                   className={`rounded px-1 text-[10px] font-bold tabular-nums ${
                     checked
-                      ? 'bg-amber-400/20 text-amber-200'
-                      : 'bg-white/10 text-slate-400'
+                      ? 'bg-[#d4af37]/20 text-[#e8cf7d]'
+                      : 'bg-white/10 text-[#9f8f76]'
                   }`}
                 >
                   {count}
@@ -390,7 +390,7 @@ export function ControlBar({
 
         <span
           aria-live="polite"
-          className="font-mono text-[11px] text-amber-200/80 tabular-nums"
+          className="font-mono text-[11px] text-[#d6c5a9] tabular-nums"
         >
           {enabledTypes.size}/6 active &bull; {totalFlagged} flagged
         </span>

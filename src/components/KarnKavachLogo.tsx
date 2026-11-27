@@ -97,14 +97,14 @@ export function KarnKavachLogo({
         className="pointer-events-none absolute inset-0 -z-10 scale-110"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(255, 210, 63, 0.16) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 72%)',
+            'radial-gradient(ellipse at center, rgba(212, 175, 55, 0.2) 0%, rgba(197, 155, 39, 0.08) 46%, transparent 72%)',
         }}
       />
       <img
         src="/karnkavach-logo.png"
         alt="KarnKavach — Golden Protective Armor Emblem"
         onError={() => setHasError(true)}
-        className={`w-[380px] sm:w-[580px] md:w-[760px] lg:w-[860px] max-w-[92vw] h-auto object-contain mx-auto drop-shadow-[0_0_40px_rgba(255,210,63,0.28)] transition-transform duration-500 ease-out hover:scale-[1.025] hover:-translate-y-1.5 motion-reduce:transform-none motion-reduce:transition-none select-none ${className}`}
+        className={`w-[380px] sm:w-[580px] md:w-[760px] lg:w-[860px] max-w-[92vw] h-auto object-contain mx-auto drop-shadow-[0_0_40px_rgba(212,175,55,0.28)] transition-transform duration-500 ease-out hover:scale-[1.025] hover:-translate-y-1.5 motion-reduce:transform-none motion-reduce:transition-none select-none ${className}`}
       />
     </div>
   );

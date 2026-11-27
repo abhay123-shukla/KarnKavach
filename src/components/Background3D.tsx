@@ -30,7 +30,7 @@ export function Background3D() {
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
-    renderer.setClearColor(0x03060e, 1);
+    renderer.setClearColor(0x140d0b, 1);
 
     const canvas = renderer.domElement;
     canvas.style.width = '100%';
@@ -45,47 +45,47 @@ export function Background3D() {
     const rig = new THREE.Group();
     scene.add(rig);
 
-    // Massive Neural Geodesic Sphere (Matrix Emerald)
+    // Classic Engraved Geodesic Sphere (Antique Brass)
     const sphereGeo = new THREE.IcosahedronGeometry(3.6, 2);
     const sphereMat = new THREE.MeshBasicMaterial({
-      color: 0x10b981,
+      color: 0xd4af37,
       wireframe: true,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.1,
     });
     const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
     rig.add(sphereMesh);
 
-    // Massive Cyber Torus (Warm Armor Gold)
+    // Classic Orbital Torus (Burnished Gold)
     const torusGeo = new THREE.TorusGeometry(5.1, 0.42, 16, 72);
     const torusMat = new THREE.MeshBasicMaterial({
-      color: 0xfbbf24,
+      color: 0xc59b27,
       wireframe: true,
       transparent: true,
-      opacity: 0.1,
+      opacity: 0.09,
     });
     const torusMesh = new THREE.Mesh(torusGeo, torusMat);
     torusMesh.rotation.x = Math.PI / 2.6;
     torusMesh.rotation.y = Math.PI / 7;
     rig.add(torusMesh);
 
-    // Secondary Inner Accent Ring
+    // Secondary Inner Bronze Ring
     const innerRingGeo = new THREE.TorusGeometry(2.6, 0.04, 8, 64);
     const innerRingMat = new THREE.MeshBasicMaterial({
-      color: 0xf59e0b,
+      color: 0xa87e1b,
       transparent: true,
-      opacity: 0.2,
+      opacity: 0.16,
     });
     const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
     innerRing.rotation.x = -Math.PI / 3;
     rig.add(innerRing);
 
-    // Glowing Emerald & Gold Particle Field
-    const particleCount = 140;
+    // Warm Ivory & Antique Gold Dust Field
+    const particleCount = 130;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
-    const emerald = new THREE.Color(0x10b981);
-    const gold = new THREE.Color(0xfbbf24);
+    const ivory = new THREE.Color(0xf5ebd6);
+    const gold = new THREE.Color(0xd4af37);
 
     for (let i = 0; i < particleCount; i++) {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / particleCount);
@@ -96,7 +96,7 @@ export function Background3D() {
       positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * 0.9;
       positions[i * 3 + 2] = radius * Math.cos(phi) - 1.5;
 
-      const c = i % 2 === 0 ? emerald : gold;
+      const c = i % 2 === 0 ? ivory : gold;
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
       colors[i * 3 + 2] = c.b;
@@ -107,10 +107,10 @@ export function Background3D() {
     particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const particlesMat = new THREE.PointsMaterial({
-      size: 0.075,
+      size: 0.068,
       vertexColors: true,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.52,
     });
     const particles = new THREE.Points(particlesGeo, particlesMat);
     rig.add(particles);
@@ -232,7 +232,7 @@ export function Background3D() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 -z-10 pointer-events-none bg-[#03060E]"
+      className="fixed inset-0 -z-10 pointer-events-none bg-[#140d0b]"
     />
   );
 }

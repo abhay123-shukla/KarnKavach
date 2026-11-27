@@ -34,24 +34,24 @@ const RISK_META: Record<
   { badge: string; barWidth: string; barColor: string }
 > = {
   Low: {
-    badge: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50',
+    badge: 'bg-[#173a2b]/70 text-[#dff7ea] border-[#3b9e6e]/60',
     barWidth: 'w-1/4',
-    barColor: 'bg-emerald-400',
+    barColor: 'bg-[#49b675]',
   },
   Medium: {
-    badge: 'bg-amber-500/20 text-amber-200 border-amber-400/50',
+    badge: 'bg-[#4e3812]/70 text-[#fdf3d7] border-[#d4af37]/60',
     barWidth: 'w-2/4',
-    barColor: 'bg-amber-400',
+    barColor: 'bg-[#d4af37]',
   },
   High: {
-    badge: 'bg-orange-500/20 text-orange-200 border-orange-400/50',
+    badge: 'bg-[#5a2f12]/70 text-[#fde9d7] border-[#d97706]/60',
     barWidth: 'w-3/4',
-    barColor: 'bg-orange-400',
+    barColor: 'bg-[#d97706]',
   },
   Critical: {
-    badge: 'bg-rose-500/20 text-rose-200 border-rose-400/55',
+    badge: 'bg-[#5a1d24]/70 text-[#fde8ea] border-[#c2545d]/65',
     barWidth: 'w-full',
-    barColor: 'bg-rose-500',
+    barColor: 'bg-[#c2545d]',
   },
 };
 
@@ -60,12 +60,12 @@ function getEntityAccent(type: PIIType): {
   bar: string;
 } {
   if (type === 'CREDIT_CARD' || type === 'AADHAAR' || type === 'PAN') {
-    return { text: 'text-rose-300', bar: 'bg-rose-400' };
+    return { text: 'text-[#e68a91]', bar: 'bg-[#c2545d]' };
   }
   if (type === 'IP_ADDRESS') {
-    return { text: 'text-emerald-300', bar: 'bg-emerald-400' };
+    return { text: 'text-[#62c98d]', bar: 'bg-[#3b9e6e]' };
   }
-  return { text: 'text-amber-300', bar: 'bg-amber-400' };
+  return { text: 'text-[#e5c158]', bar: 'bg-[#d4af37]' };
 }
 
 export function AuditDashboard({
@@ -122,57 +122,57 @@ export function AuditDashboard({
         aria-live="polite"
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
       >
-        <CyberTiltCard maxTilt={5} className="p-5 hover:border-emerald-400/50">
-          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400">
+        <CyberTiltCard maxTilt={5} className="p-5 hover:border-[#d4af37]/60">
+          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#b9a78c]">
             <span>Total PII Found</span>
-            <ShieldAlert className="h-4 w-4 text-rose-400" aria-hidden="true" />
+            <ShieldAlert className="h-4 w-4 text-[#d96b74]" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-display text-4xl font-extrabold text-ink tabular-nums">
+          <p className="mt-3 font-display text-4xl font-extrabold text-[#f5ebd6] tabular-nums">
             {totalDetected}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[#b9a78c]">
             Validated spans across active filters
           </p>
         </CyberTiltCard>
 
-        <CyberTiltCard maxTilt={5} className="p-5 hover:border-amber-400/55">
-          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400">
+        <CyberTiltCard maxTilt={5} className="p-5 hover:border-[#d4af37]/60">
+          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#b9a78c]">
             <span>Scan Speed</span>
-            <Gauge className="h-4 w-4 text-amber-400" aria-hidden="true" />
+            <Gauge className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-display text-4xl font-extrabold text-amber-300 tabular-nums">
+          <p className="mt-3 font-display text-4xl font-extrabold text-[#e5c158] tabular-nums">
             {formattedSpeed}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[#b9a78c]">
             In-memory client-side execution
           </p>
         </CyberTiltCard>
 
-        <CyberTiltCard maxTilt={5} className="p-5 hover:border-emerald-400/50">
-          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400">
+        <CyberTiltCard maxTilt={5} className="p-5 hover:border-[#d4af37]/60">
+          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#b9a78c]">
             <span>Active Mode</span>
-            <Layers className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+            <Layers className="h-4 w-4 text-[#49b675]" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-display text-3xl font-extrabold text-emerald-300">
+          <p className="mt-3 font-display text-3xl font-extrabold text-[#dff7ea]">
             {modeLabel}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[#b9a78c]">
             Deterministic single-pass masking
           </p>
         </CyberTiltCard>
 
-        <CyberTiltCard maxTilt={5} className="p-5 hover:border-emerald-400/50">
-          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400">
+        <CyberTiltCard maxTilt={5} className="p-5 hover:border-[#d4af37]/60">
+          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#b9a78c]">
             <span>Luhn Validated</span>
             <ShieldCheck
-              className="h-4 w-4 text-emerald-400"
+              className="h-4 w-4 text-[#49b675]"
               aria-hidden="true"
             />
           </div>
-          <p className="mt-3 font-display text-4xl font-extrabold text-ink tabular-nums">
+          <p className="mt-3 font-display text-4xl font-extrabold text-[#f5ebd6] tabular-nums">
             {counts.CREDIT_CARD}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[#b9a78c]">
             Mod-10 checksum verified cards
           </p>
         </CyberTiltCard>
@@ -182,14 +182,14 @@ export function AuditDashboard({
       <div className="cyber-glass rounded-2xl shadow-cyber p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-lg font-bold text-ink">
+            <h2 className="font-display text-lg font-bold text-[#f5ebd6]">
               Per-Entity Detection Breakdown
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#b9a78c]">
               Proportional distribution across all 6 validated PII categories.
             </p>
           </div>
-          <span className="font-mono text-xs text-emerald-300">
+          <span className="font-mono text-xs text-[#d4af37]">
             {totalDetected} total matches
           </span>
         </div>
@@ -204,18 +204,20 @@ export function AuditDashboard({
             return (
               <div
                 key={type}
-                className="rounded-xl bg-[#060B16]/90 border border-white/10 p-3.5 space-y-2"
+                className="rounded-xl bg-[#140d0b]/90 border border-[#d4af37]/25 p-3.5 space-y-2"
               >
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-ink">{meta.label}</span>
+                    <span className="font-semibold text-[#f5ebd6]">
+                      {meta.label}
+                    </span>
                     <span
                       className={`font-mono text-[10px] font-bold uppercase ${accent.text}`}
                     >
                       {meta.shortLabel}
                     </span>
                   </div>
-                  <span className="font-mono text-sm font-bold text-ink tabular-nums">
+                  <span className="font-mono text-sm font-bold text-[#f5ebd6] tabular-nums">
                     {count}
                   </span>
                 </div>
@@ -237,44 +239,44 @@ export function AuditDashboard({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <KeyRound
-                className="h-4 w-4 text-amber-400 shrink-0"
+                className="h-4 w-4 text-[#d4af37] shrink-0"
                 aria-hidden="true"
               />
-              <h3 className="font-display text-base font-bold text-ink">
+              <h3 className="font-display text-base font-bold text-[#f5ebd6]">
                 Consistent Pseudonymization Map
               </h3>
             </div>
-            <span className="font-mono text-xs text-slate-300 tabular-nums">
+            <span className="font-mono text-xs text-[#d6c5a9] tabular-nums">
               {pseudonymEntries.length}{' '}
               {pseudonymEntries.length === 1 ? 'token' : 'tokens'}
             </span>
           </div>
 
           {mode !== 'pseudonymize' ? (
-            <div className="rounded-xl border border-dashed border-amber-400/25 bg-[#050811] p-6 text-center space-y-3">
-              <p className="text-xs sm:text-sm text-slate-300">
+            <div className="rounded-xl border border-dashed border-[#d4af37]/30 bg-[#140d0b] p-6 text-center space-y-3">
+              <p className="text-xs sm:text-sm text-[#d6c5a9]">
                 Mapping table is generated in{' '}
-                <strong className="text-amber-300">Pseudonymize</strong> mode.
+                <strong className="text-[#d4af37]">Pseudonymize</strong> mode.
               </p>
               {onChangeMode && (
                 <button
                   type="button"
                   onClick={() => onChangeMode('pseudonymize')}
                   aria-label="Switch to Consistent Pseudonymization mode"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 border border-amber-400/50 px-4 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#241410] border border-[#d4af37]/55 px-4 py-1.5 text-xs font-semibold text-[#f5ebd6] hover:border-[#d4af37] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37]"
                 >
                   Switch to Pseudonymize Mode
                 </button>
               )}
             </div>
           ) : pseudonymEntries.length === 0 ? (
-            <p className="text-xs text-slate-400 py-6 text-center border border-dashed border-amber-400/25 rounded-xl bg-[#050811]">
+            <p className="text-xs text-[#b9a78c] py-6 text-center border border-dashed border-[#d4af37]/30 rounded-xl bg-[#140d0b]">
               No PII entities currently mapped. Load a sample or paste text in Sanitizer Studio.
             </p>
           ) : (
-            <div className="overflow-x-auto border border-amber-400/25 rounded-xl bg-[#050811]">
-              <table className="min-w-full divide-y divide-amber-400/15 text-left text-xs">
-                <thead className="bg-[#090d16] text-amber-200 font-semibold">
+            <div className="overflow-x-auto border border-[#d4af37]/30 rounded-xl bg-[#140d0b]">
+              <table className="min-w-full divide-y divide-[#d4af37]/20 text-left text-xs">
+                <thead className="bg-[#241410] text-[#e8cf7d] font-semibold">
                   <tr>
                     <th scope="col" className="px-3.5 py-2.5">
                       Original Token
@@ -287,11 +289,11 @@ export function AuditDashboard({
                 <tbody className="divide-y divide-white/5 font-mono">
                   {pseudonymEntries.map(([original, token]) => (
                     <tr key={`${original}-${token}`}>
-                      <td className="px-3.5 py-2.5 text-slate-200 break-all">
+                      <td className="px-3.5 py-2.5 text-[#f5ebd6] break-all">
                         {original}
                       </td>
                       <td className="px-3.5 py-2.5">
-                        <span className="inline-flex rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/45 px-2 py-0.5 font-semibold">
+                        <span className="inline-flex rounded bg-[#173a2b]/65 text-[#dff7ea] border border-[#3b9e6e]/55 px-2 py-0.5 font-semibold">
                           {token}
                         </span>
                       </td>
@@ -308,10 +310,10 @@ export function AuditDashboard({
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-2">
               <Sparkles
-                className="h-4 w-4 text-amber-400 shrink-0"
+                className="h-4 w-4 text-[#d4af37] shrink-0"
                 aria-hidden="true"
               />
-              <h3 className="font-display text-base font-bold text-ink">
+              <h3 className="font-display text-base font-bold text-[#f5ebd6]">
                 KarnKavach &bull; DPDP Act / GDPR Compliance Advisor
               </h3>
             </div>
@@ -321,7 +323,7 @@ export function AuditDashboard({
               aria-label="Analyze risk with Gemini AI using metadata only"
               onClick={handleAnalyzeRisk}
               disabled={isAnalyzing}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 px-4 py-2 text-xs font-bold text-slate-950 shadow-[0_0_20px_rgba(251,191,36,0.3)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1 focus-visible:ring-offset-[#07090f]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#e5c158] to-[#c59b27] px-4 py-2 text-xs font-bold text-[#140d0b] shadow-[0_6px_20px_rgba(212,175,55,0.3)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-1 focus-visible:ring-offset-[#1c1411]"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
@@ -332,9 +334,9 @@ export function AuditDashboard({
             </button>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl bg-emerald-500/10 border border-emerald-400/35 px-3.5 py-2.5 text-xs text-emerald-200">
+          <div className="flex items-start gap-2 rounded-xl bg-[#173a2b]/45 border border-[#3b9e6e]/45 px-3.5 py-2.5 text-xs text-[#dff7ea]">
             <ShieldCheck
-              className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+              className="h-4 w-4 text-[#49b675] shrink-0 mt-0.5"
               aria-hidden="true"
             />
             <p>
@@ -364,13 +366,13 @@ export function AuditDashboard({
                   </span>
 
                   {isStale && (
-                    <span className="text-[11px] font-medium text-amber-300">
+                    <span className="text-[11px] font-medium text-[#e5c158]">
                       Counts changed &mdash; re-analyze
                     </span>
                   )}
                 </div>
 
-                <span className="font-mono text-[11px] text-amber-300">
+                <span className="font-mono text-[11px] text-[#d4af37]">
                   {advice.source === 'gemini'
                     ? 'Gemini 2.5 Flash • Metadata'
                     : 'Local Heuristic • Offline'}
@@ -379,7 +381,7 @@ export function AuditDashboard({
 
               {/* Risk Gauge Bar */}
               <div className="space-y-1">
-                <div className="flex justify-between font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <div className="flex justify-between font-mono text-[10px] uppercase tracking-wider text-[#b9a78c]">
                   <span>Low</span>
                   <span>Medium</span>
                   <span>High</span>
@@ -394,11 +396,11 @@ export function AuditDashboard({
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#f5ebd6] leading-relaxed">
                 {advice.summary}
               </p>
 
-              <ol className="space-y-2 list-decimal list-inside text-xs sm:text-sm text-slate-200">
+              <ol className="space-y-2 list-decimal list-inside text-xs sm:text-sm text-[#e7dac2]">
                 {advice.recommendations.map((rec, index) => (
                   <li
                     key={`${index}-${rec.slice(0, 24)}`}
@@ -410,9 +412,9 @@ export function AuditDashboard({
               </ol>
             </div>
           ) : (
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p className="text-xs sm:text-sm text-[#d6c5a9]">
               Click{' '}
-              <strong className="text-emerald-300">
+              <strong className="text-[#e5c158]">
                 Analyze Risk with Gemini AI (Metadata Only)
               </strong>{' '}
               to score aggregate entity counts against India DPDP Act 2023 and GDPR thresholds.

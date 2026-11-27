@@ -98,8 +98,8 @@ function App() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden text-[#F8FAFC] flex flex-col">
-      <Suspense fallback={<div aria-hidden="true" className="fixed inset-0 -z-10 bg-[#03060E]" />}>
+    <div className="relative min-h-screen overflow-x-hidden text-[#f5ebd6] flex flex-col">
+      <Suspense fallback={<div aria-hidden="true" className="fixed inset-0 -z-10 bg-[#140d0b]" />}>
         <Background3D />
       </Suspense>
 

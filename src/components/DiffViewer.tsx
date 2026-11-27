@@ -35,22 +35,22 @@ function getRawMarkStyle(type: PIIType): {
 } {
   if (type === 'CREDIT_CARD' || type === 'AADHAAR' || type === 'PAN') {
     return {
-      wrapper: 'bg-rose-500/20 text-rose-100 border-rose-400/65',
-      badge: 'bg-rose-400 text-slate-950',
-      chip: 'bg-rose-500/15 text-rose-200 border-rose-400/45 hover:border-rose-300',
+      wrapper: 'bg-[#5a1d24]/60 text-[#fde8ea] border-[#c2545d]/70',
+      badge: 'bg-[#d96b74] text-[#140d0b]',
+      chip: 'bg-[#5a1d24]/50 text-[#fde8ea] border-[#c2545d]/55 hover:border-[#e68a91]',
     };
   }
   if (type === 'IP_ADDRESS') {
     return {
-      wrapper: 'bg-emerald-500/20 text-emerald-100 border-emerald-400/60',
-      badge: 'bg-emerald-400 text-slate-950',
-      chip: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/40 hover:border-emerald-300',
+      wrapper: 'bg-[#173a2b]/65 text-[#dff7ea] border-[#3b9e6e]/70',
+      badge: 'bg-[#49b675] text-[#140d0b]',
+      chip: 'bg-[#173a2b]/55 text-[#dff7ea] border-[#3b9e6e]/55 hover:border-[#62c98d]',
     };
   }
   return {
-    wrapper: 'bg-amber-400/20 text-amber-100 border-amber-400/65',
-    badge: 'bg-amber-400 text-slate-950',
-    chip: 'bg-amber-400/15 text-amber-200 border-amber-400/45 hover:border-amber-300',
+    wrapper: 'bg-[#4e3812]/60 text-[#fdf3d7] border-[#d4af37]/70',
+    badge: 'bg-[#d4af37] text-[#140d0b]',
+    chip: 'bg-[#4e3812]/55 text-[#fdf3d7] border-[#d4af37]/55 hover:border-[#e5c158]',
   };
 }
 
@@ -122,11 +122,10 @@ function renderSourceLine(
         data-match-key={item.matchKey}
         title={`${meta.label} (${item.match.type}) -> ${item.match.replacement}`}
         aria-label={`${meta.label} detected: ${item.match.value}`}
-        className={`inline-flex items-baseline gap-1 rounded px-1.5 py-0.5 mx-0.5 font-semibold border align-baseline transition-shadow ${styles.wrapper} ${
-          isFocused
+        className={`inline-flex items-baseline gap-1 rounded px-1.5 py-0.5 mx-0.5 font-semibold border align-baseline transition-shadow ${styles.wrapper} ${isFocused
             ? 'ring-2 ring-amber-300 shadow-[0_0_14px_rgba(255,210,63,0.45)]'
             : ''
-        }`}
+          }`}
       >
         <span>{line.text.slice(item.relStart, item.relEnd)}</span>
         <span
@@ -168,17 +167,16 @@ function renderLedgerLine(
     const isFocused = activeMatchKey === item.matchKey;
     const tokenStyle =
       mode === 'partial'
-        ? 'bg-amber-400/20 text-amber-200 border-amber-400/55'
-        : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/55';
+        ? 'bg-[#4e3812]/55 text-[#f5ebd6] border-[#d4af37]/60'
+        : 'bg-[#173a2b]/65 text-[#dff7ea] border-[#3b9e6e]/65';
 
     nodes.push(
       <mark
         key={`ledger-${item.matchKey}-${item.relStart}`}
         title={`Redacted ${meta.label} (${mode})`}
         aria-label={`Redacted ${meta.label}: ${item.match.replacement}`}
-        className={`inline-block rounded px-1.5 py-0.5 font-semibold border transition-shadow ${tokenStyle} ${
-          isFocused ? 'ring-2 ring-amber-300' : ''
-        }`}
+        className={`inline-block rounded px-1.5 py-0.5 font-semibold border transition-shadow ${tokenStyle} ${isFocused ? 'ring-2 ring-amber-300' : ''
+          }`}
       >
         {item.match.replacement}
       </mark>,
@@ -252,20 +250,20 @@ export function DiffViewer({
       className="space-y-3"
     >
       {/* Stage 1 (Top): Raw Payload Stage (INPUT) */}
-      <div className="bg-[#07090f]/90 backdrop-blur-md border border-amber-400/30 rounded-xl overflow-hidden shadow-[inset_0_1px_0_rgba(251,191,36,0.12),0_12px_32px_rgba(0,0,0,0.65)]">
-        <div className="px-4 py-2.5 border-b border-amber-400/15 bg-[#090d16] flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-[#1c1411]/92 backdrop-blur-md border border-[#d4af37]/35 rounded-xl overflow-hidden shadow-[inset_0_1px_0_rgba(245,235,214,0.12),0_12px_32px_rgba(0,0,0,0.65)]">
+        <div className="px-4 py-2.5 border-b border-[#d4af37]/20 bg-[#241410] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="rounded bg-amber-400/15 border border-amber-400/45 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300">
+            <span className="rounded bg-[#140d0b] border border-[#d4af37]/50 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#d4af37]">
               INPUT
             </span>
             <ShieldAlert
-              className="h-4 w-4 text-rose-400 shrink-0"
+              className="h-4 w-4 text-[#d96b74] shrink-0"
               aria-hidden="true"
             />
-            <h2 className="text-sm font-bold text-ink">Raw Payload Stage</h2>
+            <h2 className="text-sm font-bold text-[#f5ebd6]">Raw Payload Stage</h2>
             <span
               aria-live="polite"
-              className="rounded-full bg-rose-500/15 border border-rose-400/45 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-200 tabular-nums"
+              className="rounded-full bg-[#5a1d24]/55 border border-[#c2545d]/55 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#fde8ea] tabular-nums"
             >
               {matches.length} flagged
             </span>
@@ -274,7 +272,7 @@ export function DiffViewer({
           <div
             role="tablist"
             aria-label="Raw payload view mode"
-            className="inline-flex rounded-lg bg-[#04060b] p-0.5 border border-amber-400/25"
+            className="inline-flex rounded-lg bg-[#140d0b] p-0.5 border border-[#d4af37]/30"
           >
             <button
               type="button"
@@ -282,11 +280,10 @@ export function DiffViewer({
               aria-selected={sourceTab === 'stream'}
               aria-label="Annotated Stream view"
               onClick={() => setSourceTab('stream')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
-                sourceTab === 'stream'
-                  ? 'bg-amber-400/20 text-amber-200 border border-amber-400/50'
-                  : 'text-slate-300 hover:text-amber-100'
-              }`}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] ${sourceTab === 'stream'
+                  ? 'bg-[#241410] text-[#f5ebd6] border border-[#d4af37]/55'
+                  : 'text-[#d6c5a9] hover:text-[#f5ebd6]'
+                }`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Annotated Stream</span>
@@ -297,11 +294,10 @@ export function DiffViewer({
               aria-selected={sourceTab === 'editor'}
               aria-label="Direct Editor view"
               onClick={switchToEditor}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
-                sourceTab === 'editor'
-                  ? 'bg-amber-400/20 text-amber-200 border border-amber-400/50'
-                  : 'text-slate-300 hover:text-amber-100'
-              }`}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] ${sourceTab === 'editor'
+                  ? 'bg-[#241410] text-[#f5ebd6] border border-[#d4af37]/55'
+                  : 'text-[#d6c5a9] hover:text-[#f5ebd6]'
+                }`}
             >
               <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Direct Editor</span>
@@ -312,13 +308,13 @@ export function DiffViewer({
         {/* Inline Findings Strip (wraps cleanly without horizontal overflow) */}
         <div
           aria-label="Inline PII findings strip"
-          className="px-4 py-2 border-b border-white/10 bg-[#050811] flex flex-wrap items-center gap-1.5 max-w-full overflow-hidden"
+          className="px-4 py-2 border-b border-[#d4af37]/15 bg-[#160e0c] flex flex-wrap items-center gap-1.5 max-w-full overflow-hidden"
         >
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 mr-1">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#b9a78c] mr-1">
             Findings:
           </span>
           {matches.length === 0 ? (
-            <span className="font-mono text-[11px] text-slate-400">
+            <span className="font-mono text-[11px] text-[#b9a78c]">
               No validated PII detected in payload
             </span>
           ) : (
@@ -335,9 +331,8 @@ export function DiffViewer({
                   onClick={() => handleInspectMatch(match)}
                   aria-label={`Inspect ${meta.label} finding ${match.value}`}
                   title={`${meta.label}: ${match.value} -> ${match.replacement}`}
-                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold max-w-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${styles.chip} ${
-                    isSelected ? 'ring-1 ring-amber-300' : ''
-                  }`}
+                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold max-w-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] ${styles.chip} ${isSelected ? 'ring-1 ring-[#d4af37]' : ''
+                    }`}
                 >
                   <span className="font-bold shrink-0">{meta.shortLabel}</span>
                   <span className="max-w-[130px] truncate opacity-90">
@@ -358,17 +353,17 @@ export function DiffViewer({
             aria-label="Raw payload direct editor"
             placeholder="Paste text containing emails, phone numbers, Aadhaar, PAN, IP addresses, or credit cards..."
             spellCheck={false}
-            className="w-full min-h-[230px] p-4 font-mono text-sm leading-relaxed text-ink bg-[#050912] placeholder:text-slate-500 resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400"
+            className="w-full min-h-[230px] p-4 font-mono text-sm leading-relaxed text-[#f5ebd6] bg-[#140d0b] placeholder:text-[#8f7d63] resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d4af37]"
           />
         ) : (
           <div
             ref={streamRef}
             onDoubleClick={switchToEditor}
             aria-label="Annotated line-numbered raw payload stream (double-click or switch to Direct Editor to edit)"
-            className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-slate-100 bg-[#050912]"
+            className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-[#f5ebd6] bg-[#140d0b]"
           >
             {lines.length === 0 ? (
-              <p className="px-3 py-2 text-slate-400">
+              <p className="px-3 py-2 text-[#9f8f76]">
                 Paste text, choose a preset, or upload a .txt / .csv file to inspect detected PII...
               </p>
             ) : (
@@ -376,13 +371,12 @@ export function DiffViewer({
                 {lines.map((line) => (
                   <div
                     key={`src-line-${line.lineNumber}`}
-                    className={`flex items-start gap-3 px-2 py-0.5 rounded ${
-                      line.lineMatches.length > 0 ? 'bg-rose-500/[0.04]' : ''
-                    }`}
+                    className={`flex items-start gap-3 px-2 py-0.5 rounded ${line.lineMatches.length > 0 ? 'bg-[#5a1d24]/20' : ''
+                      }`}
                   >
                     <span
                       aria-hidden="true"
-                      className="w-7 shrink-0 select-none text-right text-[11px] text-slate-500 tabular-nums pt-0.5"
+                      className="w-7 shrink-0 select-none text-right text-[11px] text-[#8f7d63] tabular-nums pt-0.5"
                     >
                       {line.lineNumber}
                     </span>
@@ -399,38 +393,38 @@ export function DiffViewer({
 
       {/* Asymmetric Pipeline Connector */}
       <div className="flex items-center justify-between px-3">
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-amber-400/35 to-emerald-400/40" />
-        <div className="mx-3 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-[#090d16]/90 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-200">
-          <ArrowDown className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#d4af37]/45 to-[#d4af37]/60" />
+        <div className="mx-3 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-[#1c1411] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#e8cf7d]">
+          <ArrowDown className="h-3 w-3 text-[#d4af37]" aria-hidden="true" />
           <span>KarnKavach Shield Transform &bull; {mode}</span>
         </div>
-        <div className="h-px flex-1 bg-gradient-to-r from-emerald-400/40 via-amber-400/35 to-transparent" />
+        <div className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/60 via-[#d4af37]/45 to-transparent" />
       </div>
 
       {/* Stage 2 (Bottom): Shielded Output Stage (OUTPUT) */}
-      <div className="border border-amber-400/35 bg-[#090d16]/90 backdrop-blur-md rounded-xl overflow-hidden shadow-[0_0_32px_rgba(245,158,11,0.1)]">
+      <div className="border border-[#d4af37]/45 bg-[#1c1411]/94 backdrop-blur-md rounded-xl overflow-hidden shadow-[0_0_32px_rgba(212,175,55,0.12)]">
         <div
           aria-hidden="true"
-          className="h-0.5 w-full bg-gradient-to-r from-amber-400/80 via-emerald-400/80 to-amber-400/60"
+          className="h-0.5 w-full bg-gradient-to-r from-[#c59b27] via-[#f5ebd6]/75 to-[#c59b27]"
         />
 
-        <div className="px-4 py-2.5 border-b border-amber-400/20 bg-[#0B101B] flex flex-wrap items-center justify-between gap-2">
+        <div className="px-4 py-2.5 border-b border-[#d4af37]/20 bg-[#241410] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="rounded bg-amber-400/15 border border-amber-400/45 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300">
+            <span className="rounded bg-[#d4af37]/15 border border-[#d4af37]/50 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#e8cf7d]">
               OUTPUT
             </span>
             <Lock
-              className="h-4 w-4 text-emerald-400 shrink-0"
+              className="h-4 w-4 text-[#49b675] shrink-0"
               aria-hidden="true"
             />
-            <h2 className="text-sm font-bold text-ink">
+            <h2 className="text-sm font-bold text-[#f5ebd6]">
               Shielded Output Stage
             </h2>
           </div>
 
           <span
             aria-live="polite"
-            className="rounded-full bg-emerald-500/15 border border-emerald-400/40 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 tabular-nums"
+            className="rounded-full bg-[#173a2b]/65 border border-[#3b9e6e]/55 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#dff7ea] tabular-nums"
           >
             {sanitizedText.length > 0
               ? `${modifiedLineCount} lines shielded • safe ledger`
@@ -441,10 +435,10 @@ export function DiffViewer({
         <div
           aria-label="Shielded sanitized output ledger"
           aria-live="polite"
-          className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-slate-100"
+          className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-[#f5ebd6] bg-[#110b09]"
         >
           {lines.length === 0 ? (
-            <p className="px-3 py-2 text-slate-400">
+            <p className="px-3 py-2 text-[#9f8f76]">
               Sanitized output ledger will appear here line-by-line...
             </p>
           ) : (
@@ -454,24 +448,22 @@ export function DiffViewer({
                 return (
                   <div
                     key={`out-line-${line.lineNumber}`}
-                    className={`flex items-start gap-2.5 px-2 py-0.5 rounded ${
-                      isRedacted
-                        ? 'bg-emerald-500/[0.06] border-l-2 border-amber-400/70'
+                    className={`flex items-start gap-2.5 px-2 py-0.5 rounded ${isRedacted
+                        ? 'bg-[#173a2b]/25 border-l-2 border-[#d4af37]'
                         : 'border-l-2 border-transparent'
-                    }`}
+                      }`}
                   >
                     <span
                       aria-hidden="true"
-                      className="w-7 shrink-0 select-none text-right text-[11px] text-slate-500 tabular-nums pt-0.5"
+                      className="w-7 shrink-0 select-none text-right text-[11px] text-[#8f7d63] tabular-nums pt-0.5"
                     >
                       {line.lineNumber}
                     </span>
                     <span
                       title={isRedacted ? 'Redacted line' : undefined}
                       aria-label={isRedacted ? 'Redacted line' : undefined}
-                      className={`w-3 shrink-0 select-none text-center font-bold pt-0.5 ${
-                        isRedacted ? 'text-emerald-400' : 'text-transparent'
-                      }`}
+                      className={`w-3 shrink-0 select-none text-center font-bold pt-0.5 ${isRedacted ? 'text-[#d4af37]' : 'text-transparent'
+                        }`}
                     >
                       &bull;
                     </span>
