@@ -22,8 +22,10 @@ import {
 } from '../engine/patterns';
 import { sanitizeCsvDocument } from '../engine/redactor';
 import { SAMPLE_DATASETS } from '../engine/samples';
+import type { TranslationBundle } from '../i18n/translations';
 
 interface ControlBarProps {
+  t: TranslationBundle;
   activeSampleId: string | null;
   sourceFileName: string | null;
   mode: RedactionMode;
@@ -36,12 +38,6 @@ interface ControlBarProps {
   onModeChange: (mode: RedactionMode) => void;
   onToggleType: (type: PIIType) => void;
 }
-
-const POLICIES: readonly { id: RedactionMode; label: string }[] = [
-  { id: 'full', label: 'Full' },
-  { id: 'partial', label: 'Partial' },
-  { id: 'pseudonymize', label: 'Pseudonymize' },
-];
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-1 focus-visible:ring-offset-[#1c1411]';
@@ -63,6 +59,7 @@ function triggerDownload(
 }
 
 export function ControlBar({
+  t,
   activeSampleId,
   sourceFileName,
   mode,
@@ -75,6 +72,11 @@ export function ControlBar({
   onModeChange,
   onToggleType,
 }: ControlBarProps) {
+  const policies: readonly { id: RedactionMode; label: string }[] = [
+    { id: 'full', label: t.modeFull },
+    { id: 'partial', label: t.modePartial },
+    { id: 'pseudonymize', label: t.modePseudonymize },
+  ];
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const [copied, setCopied] = useState(false);
@@ -201,7 +203,7 @@ export function ControlBar({
           aria-label="Select redaction policy"
           className="inline-flex items-center rounded-lg bg-[#140d0b] p-0.5 border border-[#d4af37]/30"
         >
-          {POLICIES.map((policy) => {
+          {policies.map((policy) => {
             const selected = mode === policy.id;
             return (
               <button
@@ -280,25 +282,25 @@ export function ControlBar({
             >
               <Upload className="h-3.5 w-3.5 text-[#d4af37]" aria-hidden="true" />
               <span>
-                {sourceFileName ? sourceFileName : 'Upload .txt/.csv'}
+                {sourceFileName ? sourceFileName : t.uploadLabel}
               </span>
             </button>
           </div>
 
           <button
             type="button"
-            aria-label="Clear input text"
+            aria-label={t.clearLabel}
             onClick={onClear}
             disabled={!hasText}
             className={`inline-flex items-center gap-1 rounded-lg border border-[#d4af37]/25 bg-[#140d0b] px-2.5 py-1 text-xs font-semibold text-[#d6c5a9] hover:border-[#c2545d] hover:text-[#fde8ea] disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Clear</span>
+            <span>{t.clearLabel}</span>
           </button>
 
           <button
             type="button"
-            aria-label="Copy sanitized output"
+            aria-label={t.copyLabel}
             onClick={handleCopyOutput}
             disabled={!hasText}
             className={`inline-flex items-center gap-1 rounded-lg bg-[#2e8b57] px-2.5 py-1 text-xs font-bold text-[#f5ebd6] hover:bg-[#379e65] disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
@@ -306,39 +308,39 @@ export function ControlBar({
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Copied</span>
+                <span>{t.copiedLabel}</span>
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Copy</span>
+                <span>{t.copyLabel}</span>
               </>
             )}
           </button>
 
           <button
             type="button"
-            aria-label="Download sanitized file"
+            aria-label={`${t.downloadLabel} ${sourceFileName?.toLowerCase().endsWith('.csv') ? '.csv' : '.txt'}`}
             onClick={handleDownloadSanitized}
             disabled={!hasText}
             className={`inline-flex items-center gap-1 rounded-lg border border-[#d4af37]/40 bg-[#140d0b] px-2.5 py-1 text-xs font-semibold text-[#f5ebd6] hover:border-[#d4af37] hover:text-[#e8cf7d] disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
           >
             <Download className="h-3.5 w-3.5 text-[#d4af37]" aria-hidden="true" />
             <span>
-              Download{' '}
+              {t.downloadLabel}{' '}
               {sourceFileName?.toLowerCase().endsWith('.csv') ? '.csv' : '.txt'}
             </span>
           </button>
 
           <button
             type="button"
-            aria-label="Download audit report JSON"
+            aria-label={t.auditJsonLabel}
             onClick={handleDownloadAuditReport}
             disabled={!hasText}
             className={`inline-flex items-center gap-1 rounded-lg border border-[#3b9e6e]/45 bg-[#140d0b] px-2.5 py-1 text-xs font-semibold text-[#dff7ea] hover:border-[#49b675] disabled:opacity-40 disabled:cursor-not-allowed ${FOCUS_RING}`}
           >
             <FileJson className="h-3.5 w-3.5 text-[#49b675]" aria-hidden="true" />
-            <span>Audit JSON</span>
+            <span>{t.auditJsonLabel}</span>
           </button>
         </div>
       </div>
@@ -392,7 +394,7 @@ export function ControlBar({
           aria-live="polite"
           className="font-mono text-[11px] text-[#d6c5a9] tabular-nums"
         >
-          {enabledTypes.size}/6 active &bull; {totalFlagged} flagged
+          {enabledTypes.size}/6 {t.activeLabel} &bull; {totalFlagged} {t.flaggedLabel}
         </span>
       </div>
     </section>

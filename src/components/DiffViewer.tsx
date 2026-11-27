@@ -6,8 +6,10 @@ import {
   type PIIType,
   type RedactionMode,
 } from '../engine/patterns';
+import type { TranslationBundle } from '../i18n/translations';
 
 interface DiffViewerProps {
+  t: TranslationBundle;
   rawText: string;
   sanitizedText: string;
   matches: PIIMatch[];
@@ -193,6 +195,7 @@ function renderLedgerLine(
 }
 
 export function DiffViewer({
+  t,
   rawText,
   sanitizedText,
   matches,
@@ -254,18 +257,20 @@ export function DiffViewer({
         <div className="px-4 py-2.5 border-b border-[#d4af37]/20 bg-[#241410] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <span className="rounded bg-[#140d0b] border border-[#d4af37]/50 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#d4af37]">
-              INPUT
+              {t.inputBadge}
             </span>
             <ShieldAlert
               className="h-4 w-4 text-[#d96b74] shrink-0"
               aria-hidden="true"
             />
-            <h2 className="text-sm font-bold text-[#f5ebd6]">Raw Payload Stage</h2>
+            <h2 className="text-sm font-bold text-[#f5ebd6]">
+              {t.rawStageTitle}
+            </h2>
             <span
               aria-live="polite"
               className="rounded-full bg-[#5a1d24]/55 border border-[#c2545d]/55 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#fde8ea] tabular-nums"
             >
-              {matches.length} flagged
+              {matches.length} {t.flaggedLabel}
             </span>
           </div>
 
@@ -278,7 +283,7 @@ export function DiffViewer({
               type="button"
               role="tab"
               aria-selected={sourceTab === 'stream'}
-              aria-label="Annotated Stream view"
+              aria-label={t.annotatedStream}
               onClick={() => setSourceTab('stream')}
               className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] ${sourceTab === 'stream'
                   ? 'bg-[#241410] text-[#f5ebd6] border border-[#d4af37]/55'
@@ -286,13 +291,13 @@ export function DiffViewer({
                 }`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Annotated Stream</span>
+              <span>{t.annotatedStream}</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={sourceTab === 'editor'}
-              aria-label="Direct Editor view"
+              aria-label={t.directEditor}
               onClick={switchToEditor}
               className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] ${sourceTab === 'editor'
                   ? 'bg-[#241410] text-[#f5ebd6] border border-[#d4af37]/55'
@@ -300,7 +305,7 @@ export function DiffViewer({
                 }`}
             >
               <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Direct Editor</span>
+              <span>{t.directEditor}</span>
             </button>
           </div>
         </div>
@@ -311,11 +316,11 @@ export function DiffViewer({
           className="px-4 py-2 border-b border-[#d4af37]/15 bg-[#160e0c] flex flex-wrap items-center gap-1.5 max-w-full overflow-hidden"
         >
           <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#b9a78c] mr-1">
-            Findings:
+            {t.findingsLabel}:
           </span>
           {matches.length === 0 ? (
             <span className="font-mono text-[11px] text-[#b9a78c]">
-              No validated PII detected in payload
+              {t.noPiiDetected}
             </span>
           ) : (
             matches.map((match) => {
@@ -348,19 +353,21 @@ export function DiffViewer({
         {sourceTab === 'editor' ? (
           <textarea
             ref={textareaRef}
+            dir="ltr"
             value={rawText}
             onChange={(e) => onRawTextChange(e.target.value)}
             aria-label="Raw payload direct editor"
             placeholder="Paste text containing emails, phone numbers, Aadhaar, PAN, IP addresses, or credit cards..."
             spellCheck={false}
-            className="w-full min-h-[230px] p-4 font-mono text-sm leading-relaxed text-[#f5ebd6] bg-[#140d0b] placeholder:text-[#8f7d63] resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d4af37]"
+            className="w-full min-h-[230px] p-4 font-mono text-sm leading-relaxed text-[#f5ebd6] bg-[#140d0b] placeholder:text-[#8f7d63] resize-y text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d4af37]"
           />
         ) : (
           <div
             ref={streamRef}
+            dir="ltr"
             onDoubleClick={switchToEditor}
             aria-label="Annotated line-numbered raw payload stream (double-click or switch to Direct Editor to edit)"
-            className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-[#f5ebd6] bg-[#140d0b]"
+            className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-[#f5ebd6] bg-[#140d0b] text-left"
           >
             {lines.length === 0 ? (
               <p className="px-3 py-2 text-[#9f8f76]">
@@ -411,14 +418,14 @@ export function DiffViewer({
         <div className="px-4 py-2.5 border-b border-[#d4af37]/20 bg-[#241410] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <span className="rounded bg-[#d4af37]/15 border border-[#d4af37]/50 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#e8cf7d]">
-              OUTPUT
+              {t.outputBadge}
             </span>
             <Lock
               className="h-4 w-4 text-[#49b675] shrink-0"
               aria-hidden="true"
             />
             <h2 className="text-sm font-bold text-[#f5ebd6]">
-              Shielded Output Stage
+              {t.shieldedStageTitle}
             </h2>
           </div>
 
@@ -427,15 +434,16 @@ export function DiffViewer({
             className="rounded-full bg-[#173a2b]/65 border border-[#3b9e6e]/55 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#dff7ea] tabular-nums"
           >
             {sanitizedText.length > 0
-              ? `${modifiedLineCount} lines shielded • safe ledger`
-              : 'EMPTY LEDGER'}
+              ? `${modifiedLineCount} ${t.linesShielded} • ${t.safeLedger}`
+              : t.emptyLedger}
           </span>
         </div>
 
         <div
+          dir="ltr"
           aria-label="Shielded sanitized output ledger"
           aria-live="polite"
-          className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-[#f5ebd6] bg-[#110b09]"
+          className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-[#f5ebd6] bg-[#110b09] text-left"
         >
           {lines.length === 0 ? (
             <p className="px-3 py-2 text-[#9f8f76]">

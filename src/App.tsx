@@ -11,6 +11,7 @@ import {
 } from './engine/patterns';
 import { redactText } from './engine/redactor';
 import { SAMPLE_DATASETS } from './engine/samples';
+import { getTranslations, type LanguageCode } from './i18n/translations';
 
 const Background3D = lazy(() =>
   import('./components/Background3D').then((mod) => ({
@@ -22,6 +23,7 @@ const DEFAULT_SAMPLE = SAMPLE_DATASETS[0];
 
 function App() {
   const [activeView, setActiveView] = useState<AppView>('home');
+  const [lang, setLang] = useState<LanguageCode>('en');
   const [rawText, setRawText] = useState<string>(DEFAULT_SAMPLE.content);
   const [debouncedText, setDebouncedText] = useState<string>(
     DEFAULT_SAMPLE.content,
@@ -34,6 +36,9 @@ function App() {
   const [enabledTypes, setEnabledTypes] = useState<Set<PIIType>>(
     () => new Set<PIIType>(ALL_PII_TYPES),
   );
+
+  const t = useMemo(() => getTranslations(lang), [lang]);
+  const mainDir = lang === 'ar' ? 'rtl' : 'ltr';
 
   // Debounce live typing/editing by 150ms so large files stay 60fps smooth
   useEffect(() => {
@@ -105,14 +110,22 @@ function App() {
 
       <Header
         activeView={activeView}
+        lang={lang}
+        t={t}
         processingTimeMs={result.processingTimeMs}
         totalDetected={totalDetected}
         onChangeView={setActiveView}
+        onChangeLang={setLang}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-10">
+      <main
+        dir={mainDir}
+        lang={lang}
+        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-36 pb-10"
+      >
         {activeView === 'home' && (
           <HomeView
+            t={t}
             onEnterStudio={() => setActiveView('studio')}
             onTrySample={handleTryLiveSample}
           />
@@ -121,6 +134,7 @@ function App() {
         {activeView === 'studio' && (
           <div className="view-enter space-y-5">
             <ControlBar
+              t={t}
               activeSampleId={activeSampleId}
               sourceFileName={sourceFileName}
               mode={mode}
@@ -135,6 +149,7 @@ function App() {
             />
 
             <DiffViewer
+              t={t}
               rawText={rawText}
               sanitizedText={result.sanitizedText}
               matches={result.matches}
@@ -146,6 +161,7 @@ function App() {
 
         {activeView === 'audit' && (
           <AuditDashboard
+            t={t}
             counts={result.counts}
             mode={mode}
             processingTimeMs={result.processingTimeMs}

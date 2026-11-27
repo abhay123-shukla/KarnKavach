@@ -81,6 +81,25 @@ describe('detectPII', () => {
 
     expect(matches.map((m) => m.type)).toEqual(['PAN', 'IP_ADDRESS']);
   });
+
+  it('detects PII accurately when surrounded by Devanagari, Tamil, Bengali, Arabic, and accented Latin text', () => {
+    const multilingual = [
+      'ईमेल:ananya@acme.in। पैन:ABCDE1234F।',
+      'தொலைபேசி:+91 98201 44512 | ஆதார்:4582-9103-7741',
+      'কার্ড:4532-0151-1283-0366',
+      'الهاتف:+91 98112 33490، الشبكة:192.168.1.42',
+      'Correo: josé@empresa.es.',
+    ].join('\n');
+
+    const matches = detectPII(multilingual);
+    expect(matches.some((m) => m.value === 'ananya@acme.in')).toBe(true);
+    expect(matches.some((m) => m.value === 'ABCDE1234F')).toBe(true);
+    expect(matches.some((m) => m.value === '+91 98201 44512')).toBe(true);
+    expect(matches.some((m) => m.value === '4582-9103-7741')).toBe(true);
+    expect(matches.some((m) => m.value === '4532-0151-1283-0366')).toBe(true);
+    expect(matches.some((m) => m.value === '192.168.1.42')).toBe(true);
+    expect(matches.some((m) => m.value === 'josé@empresa.es')).toBe(true);
+  });
 });
 
 describe('redactText', () => {

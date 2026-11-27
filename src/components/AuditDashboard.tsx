@@ -19,9 +19,11 @@ import {
   type ComplianceAdvice,
   type RiskRating,
 } from '../services/geminiAdvisor';
+import type { TranslationBundle } from '../i18n/translations';
 import { CyberTiltCard } from './CyberTiltCard';
 
 interface AuditDashboardProps {
+  t: TranslationBundle;
   counts: Record<PIIType, number>;
   mode: RedactionMode;
   processingTimeMs: number;
@@ -69,6 +71,7 @@ function getEntityAccent(type: PIIType): {
 }
 
 export function AuditDashboard({
+  t,
   counts,
   mode,
   processingTimeMs,
@@ -96,10 +99,10 @@ export function AuditDashboard({
 
   const modeLabel =
     mode === 'full'
-      ? 'Full Mask'
+      ? t.modeFull
       : mode === 'partial'
-        ? 'Partial Mask'
-        : 'Pseudonymize';
+        ? t.modePartial
+        : t.modePseudonymize;
 
   const handleAnalyzeRisk = async () => {
     setIsAnalyzing(true);
@@ -124,7 +127,7 @@ export function AuditDashboard({
       >
         <CyberTiltCard maxTilt={5} className="p-5 hover:border-[#d4af37]/60">
           <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#b9a78c]">
-            <span>Total PII Found</span>
+            <span>{t.auditTotalPii}</span>
             <ShieldAlert className="h-4 w-4 text-[#d96b74]" aria-hidden="true" />
           </div>
           <p className="mt-3 font-display text-4xl font-extrabold text-[#f5ebd6] tabular-nums">
@@ -137,7 +140,7 @@ export function AuditDashboard({
 
         <CyberTiltCard maxTilt={5} className="p-5 hover:border-[#d4af37]/60">
           <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#b9a78c]">
-            <span>Scan Speed</span>
+            <span>{t.auditScanSpeed}</span>
             <Gauge className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
           </div>
           <p className="mt-3 font-display text-4xl font-extrabold text-[#e5c158] tabular-nums">
@@ -150,7 +153,7 @@ export function AuditDashboard({
 
         <CyberTiltCard maxTilt={5} className="p-5 hover:border-[#d4af37]/60">
           <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#b9a78c]">
-            <span>Active Mode</span>
+            <span>{t.auditActiveMode}</span>
             <Layers className="h-4 w-4 text-[#49b675]" aria-hidden="true" />
           </div>
           <p className="mt-3 font-display text-3xl font-extrabold text-[#dff7ea]">
@@ -163,7 +166,7 @@ export function AuditDashboard({
 
         <CyberTiltCard maxTilt={5} className="p-5 hover:border-[#d4af37]/60">
           <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#b9a78c]">
-            <span>Luhn Validated</span>
+            <span>{t.auditLuhnValidated}</span>
             <ShieldCheck
               className="h-4 w-4 text-[#49b675]"
               aria-hidden="true"
@@ -183,11 +186,9 @@ export function AuditDashboard({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-lg font-bold text-[#f5ebd6]">
-              Per-Entity Detection Breakdown
+              {t.auditBreakdownTitle}
             </h2>
-            <p className="text-xs text-[#b9a78c]">
-              Proportional distribution across all 6 validated PII categories.
-            </p>
+            <p className="text-xs text-[#b9a78c]">{t.auditBreakdownDesc}</p>
           </div>
           <span className="font-mono text-xs text-[#d4af37]">
             {totalDetected} total matches
@@ -243,7 +244,7 @@ export function AuditDashboard({
                 aria-hidden="true"
               />
               <h3 className="font-display text-base font-bold text-[#f5ebd6]">
-                Consistent Pseudonymization Map
+                {t.auditPseudoTitle}
               </h3>
             </div>
             <span className="font-mono text-xs text-[#d6c5a9] tabular-nums">
@@ -275,14 +276,14 @@ export function AuditDashboard({
             </p>
           ) : (
             <div className="overflow-x-auto border border-[#d4af37]/30 rounded-xl bg-[#140d0b]">
-              <table className="min-w-full divide-y divide-[#d4af37]/20 text-left text-xs">
+              <table className="min-w-full divide-y divide-[#d4af37]/20 text-start text-xs">
                 <thead className="bg-[#241410] text-[#e8cf7d] font-semibold">
                   <tr>
                     <th scope="col" className="px-3.5 py-2.5">
-                      Original Token
+                      {t.auditOriginalToken}
                     </th>
                     <th scope="col" className="px-3.5 py-2.5">
-                      Consistent Placeholder
+                      {t.auditPlaceholder}
                     </th>
                   </tr>
                 </thead>
@@ -314,22 +315,20 @@ export function AuditDashboard({
                 aria-hidden="true"
               />
               <h3 className="font-display text-base font-bold text-[#f5ebd6]">
-                KarnKavach &bull; DPDP Act / GDPR Compliance Advisor
+                {t.auditAdvisorTitle}
               </h3>
             </div>
 
             <button
               type="button"
-              aria-label="Analyze risk with Gemini AI using metadata only"
+              aria-label={t.auditAdvisorCta}
               onClick={handleAnalyzeRisk}
               disabled={isAnalyzing}
               className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#e5c158] to-[#c59b27] px-4 py-2 text-xs font-bold text-[#140d0b] shadow-[0_6px_20px_rgba(212,175,55,0.3)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-1 focus-visible:ring-offset-[#1c1411]"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
-                {isAnalyzing
-                  ? 'Analyzing Counts...'
-                  : 'Analyze Risk with Gemini AI (Metadata Only)'}
+                {isAnalyzing ? t.auditAdvisorAnalyzing : t.auditAdvisorCta}
               </span>
             </button>
           </div>
@@ -339,9 +338,7 @@ export function AuditDashboard({
               className="h-4 w-4 text-[#49b675] shrink-0 mt-0.5"
               aria-hidden="true"
             />
-            <p>
-              Only numeric entity counts are sent&mdash;ZERO raw text or PII ever leaves your browser.
-            </p>
+            <p>{t.auditPrivacyNotice}</p>
           </div>
 
           {advice ? (
@@ -362,7 +359,9 @@ export function AuditDashboard({
                         aria-hidden="true"
                       />
                     )}
-                    <span>Risk Rating: {advice.riskRating}</span>
+                    <span>
+                      {t.auditRiskRating}: {advice.riskRating}
+                    </span>
                   </span>
 
                   {isStale && (

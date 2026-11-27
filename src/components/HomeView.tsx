@@ -1,36 +1,14 @@
 import { ArrowRight, Layers, Lock, ShieldCheck, Sparkles } from 'lucide-react';
+import type { TranslationBundle } from '../i18n/translations';
 import { CyberTiltCard } from './CyberTiltCard';
 import { KarnKavachLogo } from './KarnKavachLogo';
 import { RoyalCube3D } from './RoyalCube3D';
 
 interface HomeViewProps {
+  t: TranslationBundle;
   onEnterStudio: () => void;
   onTrySample: () => void;
 }
-
-const FEATURE_CARDS = [
-  {
-    icon: ShieldCheck,
-    accent: 'text-[#d4af37]',
-    title: 'Luhn + 6 PII Patterns',
-    description:
-      'Validates credit cards via mod-10 Luhn, strict IPv4 octets, PAN, Aadhaar, Email, and Phone with zero false positives.',
-  },
-  {
-    icon: Layers,
-    accent: 'text-[#e5c158]',
-    title: '3 Redaction Modes',
-    description:
-      'Switch instantaneously between Full Mask, context-preserving Partial Mask, and deterministic Pseudonymization.',
-  },
-  {
-    icon: Lock,
-    accent: 'text-[#49b675]',
-    title: 'Zero Network Leakage',
-    description:
-      '100% browser-side regex & FileReader processing with optional metadata-only Gemini DPDP/GDPR compliance insights.',
-  },
-] as const;
 
 const SEAL_INDEX = [
   'PAN • Tax Identifier',
@@ -41,7 +19,28 @@ const SEAL_INDEX = [
   'PHONE • +91 / E.164',
 ] as const;
 
-export function HomeView({ onEnterStudio, onTrySample }: HomeViewProps) {
+export function HomeView({ t, onEnterStudio, onTrySample }: HomeViewProps) {
+  const featureCards = [
+    {
+      icon: ShieldCheck,
+      accent: 'text-[#d4af37]',
+      title: t.feat1Title,
+      description: t.feat1Desc,
+    },
+    {
+      icon: Layers,
+      accent: 'text-[#e5c158]',
+      title: t.feat2Title,
+      description: t.feat2Desc,
+    },
+    {
+      icon: Lock,
+      accent: 'text-[#49b675]',
+      title: t.feat3Title,
+      description: t.feat3Desc,
+    },
+  ] as const;
+
   return (
     <section
       aria-label="KarnKavach hero showcase"
@@ -50,7 +49,7 @@ export function HomeView({ onEnterStudio, onTrySample }: HomeViewProps) {
       <div className="space-y-6 sm:space-y-7 max-w-5xl w-full mx-auto px-2 sm:px-4">
         <div className="inline-flex items-center gap-2 rounded-full bg-[#241410]/90 border border-[#d4af37]/45 px-4 py-1.5 font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-[#e8cf7d] shadow-[0_0_24px_rgba(212,175,55,0.18)]">
           <Sparkles className="h-3.5 w-3.5 text-[#d4af37] shrink-0" aria-hidden="true" />
-          <span>ZERO-SERVER &bull; 100% CLIENT-SIDE PRIVACY ENGINE</span>
+          <span>{t.heroEyebrow}</span>
         </div>
 
         {/* Compliant accessible H1 paired with centerpiece golden logo */}
@@ -64,10 +63,10 @@ export function HomeView({ onEnterStudio, onTrySample }: HomeViewProps) {
 
         <div className="space-y-2.5 max-w-2xl mx-auto">
           <p className="text-base sm:text-xl text-[#f5ebd6] leading-relaxed">
-            Detect, checksum-validate, and redact sensitive PII directly in your browser with zero backend transmission.
+            {t.heroSubtitle}
           </p>
           <p className="font-mono text-xs sm:text-sm text-[#d4af37]">
-            Named after Karna&apos;s legendary protective armor (Kavach) &mdash; safeguarding sensitive data locally.
+            {t.heroInspiration}
           </p>
         </div>
 
@@ -75,40 +74,43 @@ export function HomeView({ onEnterStudio, onTrySample }: HomeViewProps) {
           <button
             type="button"
             onClick={onEnterStudio}
-            aria-label="Enter Sanitizer Studio"
+            aria-label={t.heroPrimaryCta}
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#e5c158] to-[#c59b27] px-6 py-3.5 text-sm font-bold text-[#140d0b] shadow-[0_8px_28px_rgba(212,175,55,0.34)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#140d0b]"
           >
-            <span>ENTER SANITIZER STUDIO</span>
+            <span>{t.heroPrimaryCta}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={onTrySample}
-            aria-label="Try live Support Ticket sample in Sanitizer Studio"
+            aria-label={t.heroSecondaryCta}
             className="inline-flex items-center gap-2 rounded-full bg-[#1c1411]/95 border border-[#d4af37]/45 px-6 py-3.5 text-sm font-semibold text-[#f5ebd6] hover:border-[#d4af37] hover:text-[#e8cf7d] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#140d0b]"
           >
-            <span>TRY LIVE SAMPLE</span>
+            <span>{t.heroSecondaryCta}</span>
           </button>
         </div>
       </div>
 
       {/* Classic 3D Engraved Brass PII Cube Stage */}
-      <div className="cyber-glass rounded-2xl w-full p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 items-center gap-6 text-left">
+      <div className="cyber-glass rounded-2xl w-full p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 items-center gap-6 text-start">
         <div className="md:col-span-5 flex justify-center">
           <RoyalCube3D />
         </div>
         <div className="md:col-span-7 space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/35 bg-[#140d0b]/80 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#d4af37]">
-            <span>Six Engraved Detection Seals</span>
+            <span>{t.heroCubeEyebrow}</span>
           </div>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-[#f5ebd6]">
-            Precision Pattern &amp; Checksum Armor
+            {t.heroCubeTitle}
           </h2>
           <p className="text-xs sm:text-sm text-[#d6c5a9] leading-relaxed">
-            Every seal rotates locally in browser memory—validating card checksums, IPv4 octets, Indian PAN, Aadhaar, emails, and phone formats before masking.
+            {t.heroCubeDesc}
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+          <div
+            dir="ltr"
+            className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 text-left"
+          >
             {SEAL_INDEX.map((seal) => (
               <div
                 key={seal}
@@ -122,8 +124,8 @@ export function HomeView({ onEnterStudio, onTrySample }: HomeViewProps) {
       </div>
 
       {/* Bottom Row: 3 Classic Mahogany & Brass Feature Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 w-full text-left">
-        {FEATURE_CARDS.map((card) => {
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 w-full text-start">
+        {featureCards.map((card) => {
           const Icon = card.icon;
           return (
             <CyberTiltCard

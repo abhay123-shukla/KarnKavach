@@ -172,13 +172,22 @@
   --kk-ivory: #f5ebd6;
 }
 
-.kk-header {
+.kk-top-shell {
   position: fixed;
-  top: 14px;
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
   width: min(1120px, 94vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.kk-header {
+  position: relative;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
