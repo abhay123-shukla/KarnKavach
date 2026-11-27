@@ -84,7 +84,11 @@ export function Header({
                   {item.showCount && (
                     <span
                       aria-label={`${totalDetected} detected`}
-                      className="rounded-full bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#3df2d0] tabular-nums"
+                      className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums ${
+                        isCurrent
+                          ? 'bg-amber-400/20 text-amber-200 border border-amber-400/40'
+                          : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
+                      }`}
                     >
                       {totalDetected}
                     </span>
@@ -97,7 +101,7 @@ export function Header({
             <span
               aria-live="polite"
               aria-label={`Local scan speed ${formattedTime}`}
-              className="font-mono text-[11px] text-[#3df2d0]/90 tabular-nums"
+              className="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300 tabular-nums"
             >
               {formattedTime}
             </span>

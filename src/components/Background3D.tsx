@@ -56,13 +56,13 @@ export function Background3D() {
     const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
     rig.add(sphereMesh);
 
-    // Massive Cyber Torus (Electric Cyan)
+    // Massive Cyber Torus (Warm Armor Gold)
     const torusGeo = new THREE.TorusGeometry(5.1, 0.42, 16, 72);
     const torusMat = new THREE.MeshBasicMaterial({
-      color: 0x06b6d4,
+      color: 0xfbbf24,
       wireframe: true,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.1,
     });
     const torusMesh = new THREE.Mesh(torusGeo, torusMat);
     torusMesh.rotation.x = Math.PI / 2.6;
@@ -72,20 +72,20 @@ export function Background3D() {
     // Secondary Inner Accent Ring
     const innerRingGeo = new THREE.TorusGeometry(2.6, 0.04, 8, 64);
     const innerRingMat = new THREE.MeshBasicMaterial({
-      color: 0x10b981,
+      color: 0xf59e0b,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.2,
     });
     const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
     innerRing.rotation.x = -Math.PI / 3;
     rig.add(innerRing);
 
-    // Glowing Emerald & Cyan Particle Field
+    // Glowing Emerald & Gold Particle Field
     const particleCount = 140;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
     const emerald = new THREE.Color(0x10b981);
-    const cyan = new THREE.Color(0x06b6d4);
+    const gold = new THREE.Color(0xfbbf24);
 
     for (let i = 0; i < particleCount; i++) {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / particleCount);
@@ -96,7 +96,7 @@ export function Background3D() {
       positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * 0.9;
       positions[i * 3 + 2] = radius * Math.cos(phi) - 1.5;
 
-      const c = i % 2 === 0 ? emerald : cyan;
+      const c = i % 2 === 0 ? emerald : gold;
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
       colors[i * 3 + 2] = c.b;

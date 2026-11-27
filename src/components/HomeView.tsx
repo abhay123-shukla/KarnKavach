@@ -38,8 +38,8 @@ export function HomeView({ onEnterStudio, onTrySample }: HomeViewProps) {
       className="view-enter min-h-[85vh] flex flex-col items-center justify-center text-center py-10 sm:py-14 space-y-10 sm:space-y-12"
     >
       <div className="space-y-6 sm:space-y-7 max-w-5xl w-full mx-auto px-2 sm:px-4">
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-400/35 px-4 py-1.5 font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-emerald-300 shadow-[0_0_24px_rgba(16,185,129,0.2)]">
-          <Sparkles className="h-3.5 w-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/10 border border-amber-400/35 px-4 py-1.5 font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-amber-200 shadow-[0_0_24px_rgba(251,191,36,0.16)]">
+          <Sparkles className="h-3.5 w-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
           <span>ZERO-SERVER &bull; 100% CLIENT-SIDE PRIVACY ENGINE</span>
         </div>
 
@@ -66,7 +66,7 @@ export function HomeView({ onEnterStudio, onTrySample }: HomeViewProps) {
             type="button"
             onClick={onEnterStudio}
             aria-label="Enter Sanitizer Studio"
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_28px_rgba(16,185,129,0.4)] hover:bg-emerald-400 hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgba(16,185,129,0.55)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#03060E]"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_28px_rgba(251,191,36,0.35)] hover:brightness-110 hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgba(16,185,129,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#03060E]"
           >
             <span>ENTER SANITIZER STUDIO</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -76,7 +76,7 @@ export function HomeView({ onEnterStudio, onTrySample }: HomeViewProps) {
             type="button"
             onClick={onTrySample}
             aria-label="Try live Support Ticket sample in Sanitizer Studio"
-            className="inline-flex items-center gap-2 rounded-full bg-[#070D19]/80 backdrop-blur-md border border-white/15 px-6 py-3.5 text-sm font-semibold text-ink hover:border-cyan-400/60 hover:text-cyan-200 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(6,182,212,0.22)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#03060E]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#07090f]/90 backdrop-blur-md border border-amber-400/35 px-6 py-3.5 text-sm font-semibold text-ink hover:border-amber-400 hover:text-amber-200 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(251,191,36,0.2)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#03060E]"
           >
             <span>TRY LIVE SAMPLE</span>
           </button>

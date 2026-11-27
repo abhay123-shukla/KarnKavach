@@ -35,22 +35,22 @@ function getRawMarkStyle(type: PIIType): {
 } {
   if (type === 'CREDIT_CARD' || type === 'AADHAAR' || type === 'PAN') {
     return {
-      wrapper: 'bg-rose-500/20 text-rose-100 border-rose-400/60',
+      wrapper: 'bg-rose-500/20 text-rose-100 border-rose-400/65',
       badge: 'bg-rose-400 text-slate-950',
-      chip: 'bg-rose-500/15 text-rose-200 border-rose-400/40 hover:border-rose-300',
+      chip: 'bg-rose-500/15 text-rose-200 border-rose-400/45 hover:border-rose-300',
     };
   }
   if (type === 'IP_ADDRESS') {
     return {
-      wrapper: 'bg-cyan-500/20 text-cyan-100 border-cyan-400/60',
-      badge: 'bg-cyan-400 text-slate-950',
-      chip: 'bg-cyan-500/15 text-cyan-200 border-cyan-400/40 hover:border-cyan-300',
+      wrapper: 'bg-emerald-500/20 text-emerald-100 border-emerald-400/60',
+      badge: 'bg-emerald-400 text-slate-950',
+      chip: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/40 hover:border-emerald-300',
     };
   }
   return {
-    wrapper: 'bg-amber-500/20 text-amber-100 border-amber-400/60',
+    wrapper: 'bg-amber-400/20 text-amber-100 border-amber-400/65',
     badge: 'bg-amber-400 text-slate-950',
-    chip: 'bg-amber-500/15 text-amber-200 border-amber-400/40 hover:border-amber-300',
+    chip: 'bg-amber-400/15 text-amber-200 border-amber-400/45 hover:border-amber-300',
   };
 }
 
@@ -168,8 +168,8 @@ function renderLedgerLine(
     const isFocused = activeMatchKey === item.matchKey;
     const tokenStyle =
       mode === 'partial'
-        ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50'
-        : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50';
+        ? 'bg-amber-400/20 text-amber-200 border-amber-400/55'
+        : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/55';
 
     nodes.push(
       <mark
@@ -252,10 +252,10 @@ export function DiffViewer({
       className="space-y-3"
     >
       {/* Stage 1 (Top): Raw Payload Stage (INPUT) */}
-      <div className="bg-[#060A14]/90 backdrop-blur-md border border-cyan-400/20 rounded-xl overflow-hidden shadow-cyber">
-        <div className="px-4 py-2.5 border-b border-white/10 bg-[#070D19]/90 flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-[#07090f]/90 backdrop-blur-md border border-amber-400/30 rounded-xl overflow-hidden shadow-[inset_0_1px_0_rgba(251,191,36,0.12),0_12px_32px_rgba(0,0,0,0.65)]">
+        <div className="px-4 py-2.5 border-b border-amber-400/15 bg-[#090d16] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="rounded bg-cyan-500/15 border border-cyan-400/40 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-300">
+            <span className="rounded bg-amber-400/15 border border-amber-400/45 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300">
               INPUT
             </span>
             <ShieldAlert
@@ -265,7 +265,7 @@ export function DiffViewer({
             <h2 className="text-sm font-bold text-ink">Raw Payload Stage</h2>
             <span
               aria-live="polite"
-              className="rounded-full bg-rose-500/15 border border-rose-400/40 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-200 tabular-nums"
+              className="rounded-full bg-rose-500/15 border border-rose-400/45 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-200 tabular-nums"
             >
               {matches.length} flagged
             </span>
@@ -274,7 +274,7 @@ export function DiffViewer({
           <div
             role="tablist"
             aria-label="Raw payload view mode"
-            className="inline-flex rounded-lg bg-[#03060E] p-0.5 border border-white/10"
+            className="inline-flex rounded-lg bg-[#04060b] p-0.5 border border-amber-400/25"
           >
             <button
               type="button"
@@ -282,10 +282,10 @@ export function DiffViewer({
               aria-selected={sourceTab === 'stream'}
               aria-label="Annotated Stream view"
               onClick={() => setSourceTab('stream')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                 sourceTab === 'stream'
-                  ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/45'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-amber-400/20 text-amber-200 border border-amber-400/50'
+                  : 'text-slate-300 hover:text-amber-100'
               }`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -297,10 +297,10 @@ export function DiffViewer({
               aria-selected={sourceTab === 'editor'}
               aria-label="Direct Editor view"
               onClick={switchToEditor}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                 sourceTab === 'editor'
-                  ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/45'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-amber-400/20 text-amber-200 border border-amber-400/50'
+                  : 'text-slate-300 hover:text-amber-100'
               }`}
             >
               <Pencil className="h-3.5 w-3.5" aria-hidden="true" />

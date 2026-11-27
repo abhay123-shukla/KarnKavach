@@ -63,7 +63,7 @@ function getEntityAccent(type: PIIType): {
     return { text: 'text-rose-300', bar: 'bg-rose-400' };
   }
   if (type === 'IP_ADDRESS') {
-    return { text: 'text-cyan-300', bar: 'bg-cyan-400' };
+    return { text: 'text-emerald-300', bar: 'bg-emerald-400' };
   }
   return { text: 'text-amber-300', bar: 'bg-amber-400' };
 }
@@ -135,12 +135,12 @@ export function AuditDashboard({
           </p>
         </CyberTiltCard>
 
-        <CyberTiltCard maxTilt={5} className="p-5 hover:border-cyan-400/50">
+        <CyberTiltCard maxTilt={5} className="p-5 hover:border-amber-400/55">
           <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400">
             <span>Scan Speed</span>
-            <Gauge className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+            <Gauge className="h-4 w-4 text-amber-400" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-display text-4xl font-extrabold text-cyan-300 tabular-nums">
+          <p className="mt-3 font-display text-4xl font-extrabold text-amber-300 tabular-nums">
             {formattedSpeed}
           </p>
           <p className="mt-1 text-xs text-slate-400">
@@ -237,7 +237,7 @@ export function AuditDashboard({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <KeyRound
-                className="h-4 w-4 text-cyan-400 shrink-0"
+                className="h-4 w-4 text-amber-400 shrink-0"
                 aria-hidden="true"
               />
               <h3 className="font-display text-base font-bold text-ink">
@@ -251,30 +251,30 @@ export function AuditDashboard({
           </div>
 
           {mode !== 'pseudonymize' ? (
-            <div className="rounded-xl border border-dashed border-white/15 bg-[#060B16]/80 p-6 text-center space-y-3">
+            <div className="rounded-xl border border-dashed border-amber-400/25 bg-[#050811] p-6 text-center space-y-3">
               <p className="text-xs sm:text-sm text-slate-300">
                 Mapping table is generated in{' '}
-                <strong className="text-emerald-300">Pseudonymize</strong> mode.
+                <strong className="text-amber-300">Pseudonymize</strong> mode.
               </p>
               {onChangeMode && (
                 <button
                   type="button"
                   onClick={() => onChangeMode('pseudonymize')}
                   aria-label="Switch to Consistent Pseudonymization mode"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 px-4 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 border border-amber-400/50 px-4 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 >
                   Switch to Pseudonymize Mode
                 </button>
               )}
             </div>
           ) : pseudonymEntries.length === 0 ? (
-            <p className="text-xs text-slate-400 py-6 text-center border border-dashed border-white/15 rounded-xl bg-[#060B16]/80">
+            <p className="text-xs text-slate-400 py-6 text-center border border-dashed border-amber-400/25 rounded-xl bg-[#050811]">
               No PII entities currently mapped. Load a sample or paste text in Sanitizer Studio.
             </p>
           ) : (
-            <div className="overflow-x-auto border border-white/10 rounded-xl bg-[#060B16]/90">
-              <table className="min-w-full divide-y divide-white/10 text-left text-xs">
-                <thead className="bg-[#070D19] text-slate-300 font-semibold">
+            <div className="overflow-x-auto border border-amber-400/25 rounded-xl bg-[#050811]">
+              <table className="min-w-full divide-y divide-amber-400/15 text-left text-xs">
+                <thead className="bg-[#090d16] text-amber-200 font-semibold">
                   <tr>
                     <th scope="col" className="px-3.5 py-2.5">
                       Original Token
@@ -308,7 +308,7 @@ export function AuditDashboard({
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-2">
               <Sparkles
-                className="h-4 w-4 text-cyan-400 shrink-0"
+                className="h-4 w-4 text-amber-400 shrink-0"
                 aria-hidden="true"
               />
               <h3 className="font-display text-base font-bold text-ink">
@@ -321,7 +321,7 @@ export function AuditDashboard({
               aria-label="Analyze risk with Gemini AI using metadata only"
               onClick={handleAnalyzeRisk}
               disabled={isAnalyzing}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:bg-emerald-400 hover:-translate-y-0.5 hover:shadow-[0_0_26px_rgba(16,185,129,0.45)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-1 focus-visible:ring-offset-[#070D19]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 px-4 py-2 text-xs font-bold text-slate-950 shadow-[0_0_20px_rgba(251,191,36,0.3)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1 focus-visible:ring-offset-[#07090f]"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
@@ -332,7 +332,7 @@ export function AuditDashboard({
             </button>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl bg-emerald-500/10 border border-emerald-400/30 px-3.5 py-2.5 text-xs text-emerald-200">
+          <div className="flex items-start gap-2 rounded-xl bg-emerald-500/10 border border-emerald-400/35 px-3.5 py-2.5 text-xs text-emerald-200">
             <ShieldCheck
               className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
               aria-hidden="true"
@@ -370,7 +370,7 @@ export function AuditDashboard({
                   )}
                 </div>
 
-                <span className="font-mono text-[11px] text-cyan-300">
+                <span className="font-mono text-[11px] text-amber-300">
                   {advice.source === 'gemini'
                     ? 'Gemini 2.5 Flash • Metadata'
                     : 'Local Heuristic • Offline'}
