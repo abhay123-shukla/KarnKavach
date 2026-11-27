@@ -1,4 +1,4 @@
-import { Eye, Lock, Pencil, ShieldAlert, Sparkles } from 'lucide-react';
+import { ArrowDown, Eye, Lock, Pencil, ShieldAlert } from 'lucide-react';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   PII_TYPE_META,
@@ -6,7 +6,6 @@ import {
   type PIIType,
   type RedactionMode,
 } from '../engine/patterns';
-import { CyberTiltCard } from './CyberTiltCard';
 
 interface DiffViewerProps {
   rawText: string;
@@ -125,7 +124,7 @@ function renderSourceLine(
         aria-label={`${meta.label} detected: ${item.match.value}`}
         className={`inline-flex items-baseline gap-1 rounded px-1.5 py-0.5 mx-0.5 font-semibold border align-baseline transition-shadow ${styles.wrapper} ${
           isFocused
-            ? 'ring-2 ring-amber-300 shadow-[0_0_16px_rgba(255,210,63,0.45)]'
+            ? 'ring-2 ring-amber-300 shadow-[0_0_14px_rgba(255,210,63,0.45)]'
             : ''
         }`}
       >
@@ -148,7 +147,7 @@ function renderSourceLine(
   return nodes;
 }
 
-function renderVaultLine(
+function renderLedgerLine(
   line: LineChunk,
   mode: RedactionMode,
   activeMatchKey: string | null,
@@ -170,11 +169,11 @@ function renderVaultLine(
     const tokenStyle =
       mode === 'partial'
         ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50'
-        : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/55 shadow-[0_0_10px_rgba(16,185,129,0.2)]';
+        : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50';
 
     nodes.push(
       <mark
-        key={`vault-${item.matchKey}-${item.relStart}`}
+        key={`ledger-${item.matchKey}-${item.relStart}`}
         title={`Redacted ${meta.label} (${mode})`}
         aria-label={`Redacted ${meta.label}: ${item.match.replacement}`}
         className={`inline-block rounded px-1.5 py-0.5 font-semibold border transition-shadow ${tokenStyle} ${
@@ -249,25 +248,24 @@ export function DiffViewer({
 
   return (
     <section
-      aria-label="Tabbed and split PII source inspector and sanitized output vault"
-      className="grid grid-cols-1 lg:grid-cols-2 gap-5"
+      aria-label="Stacked raw payload stage and shielded output ledger"
+      className="space-y-3"
     >
-      {/* Left / Top: Source Inspector */}
-      <CyberTiltCard
-        maxTilt={1.8}
-        className="bg-[#060B16]/90 border border-white/10 shadow-cyber hover:border-cyan-400/40"
-      >
-        {/* Inspector Header */}
-        <div className="px-4 py-3 border-b border-white/10 bg-[#070D19]/90 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+      {/* Stage 1 (Top): Raw Payload Stage (INPUT) */}
+      <div className="bg-[#060A14]/90 backdrop-blur-md border border-cyan-400/20 rounded-xl overflow-hidden shadow-cyber">
+        <div className="px-4 py-2.5 border-b border-white/10 bg-[#070D19]/90 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="rounded bg-cyan-500/15 border border-cyan-400/40 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-300">
+              INPUT
+            </span>
             <ShieldAlert
               className="h-4 w-4 text-rose-400 shrink-0"
               aria-hidden="true"
             />
-            <h2 className="text-sm font-bold text-ink">Source Inspector</h2>
+            <h2 className="text-sm font-bold text-ink">Raw Payload Stage</h2>
             <span
               aria-live="polite"
-              className="rounded-full bg-rose-500/15 border border-rose-400/40 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-rose-200 tabular-nums"
+              className="rounded-full bg-rose-500/15 border border-rose-400/40 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-200 tabular-nums"
             >
               {matches.length} flagged
             </span>
@@ -275,8 +273,8 @@ export function DiffViewer({
 
           <div
             role="tablist"
-            aria-label="Source inspector mode"
-            className="inline-flex rounded-lg bg-[#03060E]/85 p-0.5 border border-white/10"
+            aria-label="Raw payload view mode"
+            className="inline-flex rounded-lg bg-[#03060E] p-0.5 border border-white/10"
           >
             <button
               type="button"
@@ -311,69 +309,67 @@ export function DiffViewer({
           </div>
         </div>
 
-        {/* Compact PII Findings Strip */}
+        {/* Inline Findings Strip (wraps cleanly without horizontal overflow) */}
         <div
-          aria-label="Detected PII findings strip"
-          className="px-4 py-2 border-b border-white/10 bg-[#050913]/90 flex items-center gap-2 overflow-x-auto"
+          aria-label="Inline PII findings strip"
+          className="px-4 py-2 border-b border-white/10 bg-[#050811] flex flex-wrap items-center gap-1.5 max-w-full overflow-hidden"
         >
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 shrink-0">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 mr-1">
             Findings:
           </span>
           {matches.length === 0 ? (
             <span className="font-mono text-[11px] text-slate-400">
-              No validated PII detected in current stream
+              No validated PII detected in payload
             </span>
           ) : (
-            <div className="flex items-center gap-1.5">
-              {matches.map((match) => {
-                const key = `${match.type}-${match.start}-${match.end}`;
-                const meta = PII_TYPE_META[match.type];
-                const styles = getRawMarkStyle(match.type);
-                const isSelected = activeMatchKey === key;
+            matches.map((match) => {
+              const key = `${match.type}-${match.start}-${match.end}`;
+              const meta = PII_TYPE_META[match.type];
+              const styles = getRawMarkStyle(match.type);
+              const isSelected = activeMatchKey === key;
 
-                return (
-                  <button
-                    key={`chip-${key}`}
-                    type="button"
-                    onClick={() => handleInspectMatch(match)}
-                    aria-label={`Inspect ${meta.label} finding ${match.value}`}
-                    title={`${meta.label}: ${match.value} -> ${match.replacement}`}
-                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold shrink-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${styles.chip} ${
-                      isSelected ? 'ring-1 ring-amber-300' : ''
-                    }`}
-                  >
-                    <span className="font-bold">{meta.shortLabel}</span>
-                    <span className="max-w-[110px] truncate opacity-90">
-                      {match.value}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+              return (
+                <button
+                  key={`chip-${key}`}
+                  type="button"
+                  onClick={() => handleInspectMatch(match)}
+                  aria-label={`Inspect ${meta.label} finding ${match.value}`}
+                  title={`${meta.label}: ${match.value} -> ${match.replacement}`}
+                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold max-w-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${styles.chip} ${
+                    isSelected ? 'ring-1 ring-amber-300' : ''
+                  }`}
+                >
+                  <span className="font-bold shrink-0">{meta.shortLabel}</span>
+                  <span className="max-w-[130px] truncate opacity-90">
+                    {match.value}
+                  </span>
+                </button>
+              );
+            })
           )}
         </div>
 
-        {/* Source Inspector Body */}
+        {/* Input Stage Body */}
         {sourceTab === 'editor' ? (
           <textarea
             ref={textareaRef}
             value={rawText}
             onChange={(e) => onRawTextChange(e.target.value)}
-            aria-label="Direct raw input editor"
+            aria-label="Raw payload direct editor"
             placeholder="Paste text containing emails, phone numbers, Aadhaar, PAN, IP addresses, or credit cards..."
             spellCheck={false}
-            className="w-full min-h-[380px] flex-1 p-4 font-mono text-sm leading-relaxed text-ink bg-[#060B16]/95 placeholder:text-slate-500 resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400"
+            className="w-full min-h-[230px] p-4 font-mono text-sm leading-relaxed text-ink bg-[#050912] placeholder:text-slate-500 resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400"
           />
         ) : (
           <div
             ref={streamRef}
             onDoubleClick={switchToEditor}
-            aria-label="Annotated line-numbered PII stream (double-click or switch to Direct Editor to edit)"
-            className="min-h-[380px] flex-1 py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-slate-100 bg-[#060B16]/95 overflow-x-auto"
+            aria-label="Annotated line-numbered raw payload stream (double-click or switch to Direct Editor to edit)"
+            className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-slate-100 bg-[#050912]"
           >
             {lines.length === 0 ? (
               <p className="px-3 py-2 text-slate-400">
-                Paste text, load a preset, or upload a .txt / .csv file to inspect detected PII...
+                Paste text, choose a preset, or upload a .txt / .csv file to inspect detected PII...
               </p>
             ) : (
               <div className="space-y-0.5">
@@ -381,9 +377,7 @@ export function DiffViewer({
                   <div
                     key={`src-line-${line.lineNumber}`}
                     className={`flex items-start gap-3 px-2 py-0.5 rounded ${
-                      line.lineMatches.length > 0
-                        ? 'bg-rose-500/[0.04]'
-                        : ''
+                      line.lineMatches.length > 0 ? 'bg-rose-500/[0.04]' : ''
                     }`}
                   >
                     <span
@@ -392,7 +386,7 @@ export function DiffViewer({
                     >
                       {line.lineNumber}
                     </span>
-                    <div className="flex-1 whitespace-pre-wrap break-words">
+                    <div className="min-w-0 flex-1 whitespace-pre-wrap break-words">
                       {renderSourceLine(line, activeMatchKey)}
                     </div>
                   </div>
@@ -401,66 +395,69 @@ export function DiffViewer({
             )}
           </div>
         )}
-      </CyberTiltCard>
+      </div>
 
-      {/* Right / Bottom: Sanitized Output Vault */}
-      <CyberTiltCard
-        maxTilt={1.8}
-        className="bg-[#060B16]/95 border border-amber-400/30 shadow-[0_0_32px_rgba(16,185,129,0.14)] hover:border-emerald-400/55"
-      >
-        {/* Subtle top gold-to-emerald vault hairline */}
+      {/* Asymmetric Pipeline Connector */}
+      <div className="flex items-center justify-between px-3">
+        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-amber-400/35 to-emerald-400/40" />
+        <div className="mx-3 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-[#090d16]/90 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-200">
+          <ArrowDown className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+          <span>KarnKavach Shield Transform &bull; {mode}</span>
+        </div>
+        <div className="h-px flex-1 bg-gradient-to-r from-emerald-400/40 via-amber-400/35 to-transparent" />
+      </div>
+
+      {/* Stage 2 (Bottom): Shielded Output Stage (OUTPUT) */}
+      <div className="border border-amber-400/35 bg-[#090d16]/90 backdrop-blur-md rounded-xl overflow-hidden shadow-[0_0_32px_rgba(245,158,11,0.1)]">
         <div
           aria-hidden="true"
-          className="h-0.5 w-full bg-gradient-to-r from-amber-400/70 via-emerald-400/80 to-cyan-400/70"
+          className="h-0.5 w-full bg-gradient-to-r from-amber-400/80 via-emerald-400/80 to-amber-400/60"
         />
 
-        <div className="px-4 py-3 border-b border-emerald-500/20 bg-[#070D19]/90 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+        <div className="px-4 py-2.5 border-b border-amber-400/20 bg-[#0B101B] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="rounded bg-amber-400/15 border border-amber-400/45 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300">
+              OUTPUT
+            </span>
             <Lock
-              className="h-4 w-4 text-amber-300 shrink-0"
+              className="h-4 w-4 text-emerald-400 shrink-0"
               aria-hidden="true"
             />
             <h2 className="text-sm font-bold text-ink">
-              Sanitized Output Vault
+              Shielded Output Stage
             </h2>
-            <span className="rounded-full bg-amber-500/10 border border-amber-400/35 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-amber-200">
-              {mode}
-            </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span
-              aria-live="polite"
-              className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 font-mono text-[11px] font-semibold"
-            >
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              <span>
-                {sanitizedText.length > 0
-                  ? `${modifiedLineCount} lines redacted`
-                  : 'EMPTY'}
-              </span>
-            </span>
-          </div>
+          <span
+            aria-live="polite"
+            className="rounded-full bg-emerald-500/15 border border-emerald-400/40 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 tabular-nums"
+          >
+            {sanitizedText.length > 0
+              ? `${modifiedLineCount} lines shielded • safe ledger`
+              : 'EMPTY LEDGER'}
+          </span>
         </div>
 
         <div
-          aria-label="Line-by-line sanitized output vault"
+          aria-label="Shielded sanitized output ledger"
           aria-live="polite"
-          className="min-h-[418px] flex-1 py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-slate-100 bg-[#050A14] overflow-x-auto"
+          className="min-h-[230px] py-3 px-2 font-mono text-xs sm:text-sm leading-relaxed text-slate-100"
         >
           {lines.length === 0 ? (
             <p className="px-3 py-2 text-slate-400">
-              Sanitized output will appear here line-by-line in real time...
+              Sanitized output ledger will appear here line-by-line...
             </p>
           ) : (
             <div className="space-y-0.5">
               {lines.map((line) => {
-                const isChanged = line.lineMatches.length > 0;
+                const isRedacted = line.lineMatches.length > 0;
                 return (
                   <div
-                    key={`vault-line-${line.lineNumber}`}
+                    key={`out-line-${line.lineNumber}`}
                     className={`flex items-start gap-2.5 px-2 py-0.5 rounded ${
-                      isChanged ? 'bg-emerald-500/[0.06]' : ''
+                      isRedacted
+                        ? 'bg-emerald-500/[0.06] border-l-2 border-amber-400/70'
+                        : 'border-l-2 border-transparent'
                     }`}
                   >
                     <span
@@ -470,16 +467,16 @@ export function DiffViewer({
                       {line.lineNumber}
                     </span>
                     <span
-                      title={isChanged ? 'Redacted line' : undefined}
-                      aria-label={isChanged ? 'Redacted line' : undefined}
+                      title={isRedacted ? 'Redacted line' : undefined}
+                      aria-label={isRedacted ? 'Redacted line' : undefined}
                       className={`w-3 shrink-0 select-none text-center font-bold pt-0.5 ${
-                        isChanged ? 'text-emerald-400' : 'text-transparent'
+                        isRedacted ? 'text-emerald-400' : 'text-transparent'
                       }`}
                     >
                       &bull;
                     </span>
-                    <div className="flex-1 whitespace-pre-wrap break-words">
-                      {renderVaultLine(line, mode, activeMatchKey)}
+                    <div className="min-w-0 flex-1 whitespace-pre-wrap break-words">
+                      {renderLedgerLine(line, mode, activeMatchKey)}
                     </div>
                   </div>
                 );
@@ -487,7 +484,7 @@ export function DiffViewer({
             </div>
           )}
         </div>
-      </CyberTiltCard>
+      </div>
     </section>
   );
 }
